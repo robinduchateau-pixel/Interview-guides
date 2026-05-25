@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabrina Flunkert — Interview Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Manrope',Arial,sans-serif;background:#050505;color:#fff;min-height:100vh;padding:0 0 60px}
+
+    .header{background:#050505;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1A1A1A;position:sticky;top:0;z-index:10}
+    .header-left{display:flex;align-items:center;gap:14px}
+    .logo{width:26px;height:26px;flex-shrink:0}
+    .header-title{font-size:14px;font-weight:700;color:#fff;letter-spacing:-.2px}
+    .header-sub{font-size:11px;color:#555;margin-top:2px}
+    .header-badge{background:#1A1A1A;border:1px solid #2A2A2A;border-radius:20px;padding:5px 12px;font-size:11px;font-weight:700;color:#888;letter-spacing:.5px}
+
+    .wrap{max-width:960px;margin:0 auto;padding:0 32px}
+
+    .hero{padding:36px 0 0}
+    .hero-name{font-size:36px;font-weight:800;letter-spacing:-1px;line-height:1}
+    .hero-role{font-size:14px;color:#666;margin-top:6px;font-weight:500}
+    .hero-meta{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+    .chip{display:inline-flex;align-items:center;gap:6px;background:#111;border:1px solid #222;border-radius:20px;padding:5px 12px;font-size:11px;font-weight:600;color:#999}
+    .chip-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+    .chip-dot.green{background:#22c55e}
+    .chip-dot.orange{background:#f97316}
+    .chip-dot.red{background:#ef4444}
+    .chip-dot.blue{background:#3b82f6}
+    .chip-dot.yellow{background:#eab308}
+
+    .section{margin-top:36px}
+    .section-title{font-size:11px;font-weight:700;color:#444;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+
+    .scorecard{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .score-card{background:#0D0D0D;border:1px solid #1A1A1A;border-radius:12px;padding:16px}
+    .score-card.highlight{border-color:#3275C4;background:#0A1929}
+    .score-name{font-size:11px;font-weight:700;color:#888}
+    .score-type{font-size:10px;color:#444;margin-top:2px}
+    .score-date{font-size:10px;color:#333;margin-top:2px}
+    .score-verdict{margin-top:12px;font-size:13px;font-weight:800;letter-spacing:-.2px}
+    .score-verdict.sh{color:#22c55e}
+    .score-verdict.h{color:#84cc16}
+    .score-verdict.nh{color:#ef4444}
+    .score-notes{margin-top:8px;font-size:11px;color:#555;line-height:1.5}
+
+    .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .theme-col{background:#0D0D0D;border:1px solid #1A1A1A;border-radius:12px;padding:18px 20px}
+    .theme-header{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+    .theme-icon{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+    .theme-icon.green{background:#22c55e}
+    .theme-icon.orange{background:#f97316}
+    .theme-icon.red{background:#ef4444}
+    .theme-label{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+    .theme-label.green{color:#22c55e}
+    .theme-label.orange{color:#f97316}
+    .theme-label.red{color:#ef4444}
+    .theme-item{font-size:12px;color:#888;line-height:1.5;padding:6px 0;border-bottom:1px solid #181818}
+    .theme-item:last-child{border-bottom:none;padding-bottom:0}
+    .theme-item strong{color:#ccc;font-weight:600}
+
+    .probe-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .probe-card{background:#0D0D0D;border:1px solid #1A1A1A;border-radius:12px;padding:18px 20px}
+    .probe-n{font-size:22px;font-weight:800;color:#1A1A1A;line-height:1;margin-bottom:8px}
+    .probe-q{font-size:13px;font-weight:700;color:#fff;line-height:1.4}
+    .probe-why{font-size:11px;color:#555;margin-top:6px;line-height:1.5}
+    .probe-signal{display:inline-block;margin-top:10px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+    .probe-signal.watch{background:#1A0D00;color:#f97316}
+    .probe-signal.confirm{background:#0A1A0A;color:#22c55e}
+    .probe-signal.critical{background:#1A0000;color:#ef4444}
+
+    .context-box{background:#0A1929;border:1px solid #1A3A5C;border-radius:12px;padding:20px 24px;margin-top:12px}
+    .context-title{font-size:11px;font-weight:700;color:#3275C4;letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px}
+    .context-row{display:flex;gap:16px;flex-wrap:wrap}
+    .context-item{font-size:12px;color:#8899AA;line-height:1.5;flex:1;min-width:200px}
+    .context-item strong{color:#ccc;font-weight:600;display:block;margin-bottom:2px}
+
+    .timeline{display:flex;flex-direction:column;gap:0}
+    .timeline-item{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid #111}
+    .timeline-item:last-child{border-bottom:none}
+    .tl-period{font-size:11px;color:#444;font-weight:600;padding-top:2px}
+    .tl-role{font-size:13px;font-weight:700;color:#fff}
+    .tl-company{font-size:12px;color:#666;margin-top:2px}
+    .tl-detail{font-size:11px;color:#555;margin-top:4px;line-height:1.5}
+
+    .divider{height:1px;background:#111;margin:40px 0 0}
+
+    .qlist{display:flex;flex-direction:column;gap:10px}
+    .q-card{background:#0D0D0D;border:1px solid #1A1A1A;border-radius:12px;padding:20px 22px}
+    .q-meta{margin-bottom:10px}
+    .q-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 9px;border-radius:6px}
+    .q-tag.watch{background:#1A0D00;color:#f97316}
+    .q-tag.confirm{background:#0A1A0A;color:#22c55e}
+    .q-tag.critical{background:#1A0000;color:#ef4444}
+    .q-text{font-size:14px;font-weight:700;color:#fff;line-height:1.5;font-style:italic}
+    .q-outcomes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+    .q-outcome{border-radius:8px;padding:12px 14px}
+    .q-outcome.good{background:#0A1A0A;border:1px solid #1A3A1A}
+    .q-outcome.bad{background:#1A0A0A;border:1px solid #3A1A1A}
+    .q-outcome-label{display:block;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
+    .q-outcome.good .q-outcome-label{color:#22c55e}
+    .q-outcome.bad .q-outcome-label{color:#ef4444}
+    .q-outcome p{font-size:11px;color:#888;line-height:1.6}
+
+    .alert-box{background:#1A0800;border:1px solid #3A1800;border-radius:12px;padding:16px 20px;margin-top:12px;display:flex;gap:12px;align-items:flex-start}
+    .alert-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+    .alert-text{font-size:12px;color:#AA7755;line-height:1.6}
+    .alert-text strong{color:#f97316;font-weight:700}
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <img class="logo" src="../Logo Qonto/logo_qonto.png" alt="Qonto">
+    <div>
+      <div class="header-title">CFO Search — First Meeting Guide</div>
+      <div class="header-sub">May 25, 2026</div>
+    </div>
+  </div>
+  <div class="header-badge">FOR ALEX</div>
+</div>
+
+<div class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-name">Sabrina Flunkert</div>
+    <div class="hero-role">CEO (ex-CFO) at Ratepay · BaFin-regulated BNPL · Berlin → open to Paris</div>
+    <div class="hero-meta">
+      <span class="chip"><span class="chip-dot orange"></span>Available from December 2026</span>
+      <span class="chip"><span class="chip-dot blue"></span>41 years old · Berlin</span>
+      <span class="chip"><span class="chip-dot green"></span>BaFin regulatory depth + ABS structures</span>
+      <span class="chip"><span class="chip-dot green"></span>EQT buy-side + M&A execution</span>
+      <span class="chip"><span class="chip-dot yellow"></span>No hypergrowth CFO experience</span>
+    </div>
+  </div>
+
+  <!-- Alert -->
+  <div class="section">
+    <div class="alert-box">
+      <div class="alert-icon">⚡</div>
+      <div class="alert-text"><strong>Context going in:</strong> Sabrina is currently running a live M&A sale process at Ratepay for owner Nexi. She's the sole financial provider for her family. She knows Qonto well — CI licence push, KKR, Penta acquisition. She was introduced by Egon Zehnder (Louise d'Amécourt). This is a first meeting: she hasn't done a case study. Robin scored her 3 — Hire. Her biggest sell on this role is the depth of topics (ALM, IR, M&A, ACPR) vs. the breadth she has today as CEO.</div>
+    </div>
+  </div>
+
+  <!-- Scorecard -->
+  <div class="section">
+    <div class="section-title">Process scorecard</div>
+    <div class="scorecard">
+      <div class="score-card highlight">
+        <div class="score-name">Robin Duchâteau</div>
+        <div class="score-type">HR Interview</div>
+        <div class="score-date">May 18, 2026</div>
+        <div class="score-verdict h">3 — Hire</div>
+        <div class="score-notes">Strong regulatory + treasury profile. Main doubt: no hypergrowth CFO experience (Ratepay peaked then entered turnaround). Scope step-down from CEO is real. "Good profile, ticks lots of boxes while has never been in a scaling environment per se."</div>
+      </div>
+      <div class="score-card">
+        <div class="score-name">Alexandre Prot</div>
+        <div class="score-type">First Meeting — Today</div>
+        <div class="score-date">May 25, 2026</div>
+        <div class="score-verdict" style="color:#444">— Pending</div>
+        <div class="score-notes">No prior interaction. Key questions: does she have the ambition calibration for a growth CFO vs. turnaround operator? Does the regulatory depth translate to ACPR? Is she a genuine sparring partner or an executor?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Themes -->
+  <div class="section">
+    <div class="section-title">Key themes from the process</div>
+    <div class="themes">
+      <div class="theme-col">
+        <div class="theme-header"><span class="theme-icon green"></span><span class="theme-label green">Green flags</span></div>
+        <div class="theme-item"><strong>BaFin regulatory depth</strong> — Built compliance, AML, treasury and enterprise risk from scratch under ZAG licence. First-hand experience building a regulated finance infrastructure. Directly analogous to ACPR/CI licence ahead.</div>
+        <div class="theme-item"><strong>Treasury & structured finance</strong> — Built Ratepay's treasury function from zero. Structured a €125M ABS facility with UniCredit. Raised ~€400M in on- and off-balance-sheet NWC financing. Knows what ALM and capital structure look like in practice.</div>
+        <div class="theme-item"><strong>PE / investor fluency</strong> — 5 years buy-side at EQT mid-market. Managed board and observer mandates across portfolio companies. Prepared and executed multiple exits. Will be credible with KKR and in any pre-IPO IR context.</div>
+        <div class="theme-item"><strong>M&A execution</strong> — Sell-side M&A at UBS, buy-and-build at EQT, CFO-led carve-out at Avenso, currently running a live strategic sale process. Full lifecycle M&A experience.</div>
+        <div class="theme-item"><strong>German market asset</strong> — Berlin-based, native speaker, embedded in DACH fintech. Knows key players (Malte Dues, Penta ecosystem). Strategic relevance for Qonto's #1 international market.</div>
+      </div>
+      <div class="theme-col">
+        <div class="theme-header"><span class="theme-icon orange"></span><span class="theme-label orange">Watch-outs</span></div>
+        <div class="theme-item"><strong>No hypergrowth CFO experience</strong> — Ratepay peaked at ~€100M revenue then entered structural turnaround (lost Otto, ~50% rev + ~70% CM1). Last 7 years have been in cost-cutting and crisis mode. The muscle memory is wired for preservation, not acceleration.</div>
+        <div class="theme-item"><strong>CEO → CFO scope regression</strong> — She's been running full P&L + commercial + strategy for 2 years. Acknowledges scope is smaller — but may underestimate the day-to-day reality of being the #2 on finance in a fast-moving ExCo. Said herself: "the span of responsibility is much smaller."</div>
+        <div class="theme-item"><strong>ZAG ≠ banking licence</strong> — BaFin ZAG is a payment institution: no deposit-taking, no credit, lighter capital requirements, no ALM in the full sense. Qonto is pursuing a full credit institution licence (ACPR). The operational depth required is materially different. Needs testing.</div>
+        <div class="theme-item"><strong>Turnaround instinct</strong> — Last two mandates (Avenso, Ratepay) were about stabilization and exit. The question isn't competence — it's whether her default mode in ambiguous situations is to protect or to grow.</div>
+        <div class="theme-item"><strong>No French</strong> — Acknowledged. Not a deal-breaker but relevant for ExCo dynamics and ACPR regulatory relationship, which will be conducted in French.</div>
+      </div>
+      <div class="theme-col">
+        <div class="theme-header"><span class="theme-icon red"></span><span class="theme-label red">Open risks</span></div>
+        <div class="theme-item"><strong>Timeline: December floor</strong> — 6-month notice period is contractually hard. Earliest effective start is December 1, 2026 — only if she resigned by end of May. Realistically January 2027, depending on how the Ratepay M&A process closes. This is an 8-month gap from today.</div>
+        <div class="theme-item"><strong>Compensation floor</strong> — Sole financial provider, 2 young daughters. Current total payout: €500K–750K p.a. (€300K base + €150K bonus + retention €150K due this year + Nexi shares). Cash compensation will need to be seriously competitive. ESOP alone won't close this.</div>
+        <div class="theme-item"><strong>M&A process dependency</strong> — The Ratepay sale process is live (Nexi is the seller). Sabrina said "I wouldn't feel good leaving before finishing." If the process drags into H1 2027, the timeline slips further. She has no control over pace.</div>
+        <div class="theme-item"><strong>Long-term ambition mismatch risk</strong> — She moved from CFO to CEO at Ratepay because she felt "CFO growth had peaked." What does she expect to happen at Qonto in 3–5 years? If she sees the CFO role as a stepping stone to CEO, that's a conversation worth having now.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Probes -->
+  <div class="section">
+    <div class="section-title">What to probe in this meeting</div>
+    <div class="probe-grid">
+      <div class="probe-card">
+        <div class="probe-n">01</div>
+        <div class="probe-q">Does her regulatory depth actually transfer to ACPR / CI licence?</div>
+        <div class="probe-why">BaFin ZAG is a payment institution licence — lighter touch than a full credit institution. ACPR, CET1, ALM, deposit-taking, credit risk capital requirements are a different game. She can sound credible without having operated it. Probe the delta.</div>
+        <div class="probe-signal critical">Critical gap to test</div>
+      </div>
+      <div class="probe-card">
+        <div class="probe-n">02</div>
+        <div class="probe-q">Is her growth instinct genuinely re-wired — or is she still in turnaround mode?</div>
+        <div class="probe-why">She built cost discipline under pressure, which is valuable. But at Qonto the mandate is to scale. Ask her to describe a time she deliberately accelerated investment or took on risk when the numbers didn't fully support it. That story doesn't exist in her Ratepay years.</div>
+        <div class="probe-signal watch">Watch-out: growth muscle</div>
+      </div>
+      <div class="probe-card">
+        <div class="probe-n">03</div>
+        <div class="probe-q">How does she genuinely process the CEO → CFO step-down?</div>
+        <div class="probe-why">She says the right things — "depth vs. breadth," "ALM, IR, M&A, regulatory complexity." But the day-to-day reality is: she reports to you, she loses P&L ownership, she loses the commercial seat. Egon Zehnder flags this as the main area to probe. Push past the rationalization.</div>
+        <div class="probe-signal watch">Watch-out: scope fit</div>
+      </div>
+      <div class="probe-card">
+        <div class="probe-n">04</div>
+        <div class="probe-q">What does she actually think the CFO mandate is at Qonto?</div>
+        <div class="probe-why">She asked the right questions in Robin's interview — but this is your chance to test the quality of her hypothesis about the role. What does she think is underdone? What would she build first? A candidate who has genuinely thought about the mandate versus one who has googled Qonto will be immediately visible.</div>
+        <div class="probe-signal confirm">Confirm: mandate clarity</div>
+      </div>
+      <div class="probe-card">
+        <div class="probe-n">05</div>
+        <div class="probe-q">How does she push back on a CEO she believes is wrong?</div>
+        <div class="probe-why">She describes herself as "non-hierarchical" and "driven." But at Ratepay she operated with significant autonomy — first as CFO with a small CEO above her, then as CEO herself. The CFO → CEO dynamic at Qonto is different. Does she know how to disagree well, or does she either fold or escalate?</div>
+        <div class="probe-signal watch">Watch-out: CEO-CFO dynamic</div>
+      </div>
+      <div class="probe-card">
+        <div class="probe-n">06</div>
+        <div class="probe-q">Where does she want to be in 5 years?</div>
+        <div class="probe-why">She moved from CFO to CEO at Ratepay explicitly because she felt "CFO growth had peaked." If her 5-year vision is another CEO role, Qonto becomes a stepping stone. Egon Zehnder flags trajectory fit as the core risk. Better to know now than after an offer.</div>
+        <div class="probe-signal critical">Risk: trajectory fit</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context -->
+  <div class="section">
+    <div class="section-title">Candidate context & logistics</div>
+    <div class="context-box">
+      <div class="context-title">Situation as of today</div>
+      <div class="context-row">
+        <div class="context-item">
+          <strong>Timeline constraint</strong>
+          Hard 6-month notice — cannot start before December 2026, and only if she resigns this week. More realistically Jan 2027, tied to the Ratepay M&A process closing. She won't leave before it concludes. Nexi is the seller; pace is out of her hands.
+        </div>
+        <div class="context-item">
+          <strong>Compensation reality</strong>
+          Current total: €500K–750K p.a. (€300K base, €150K bonus target up to 200%, €150K retention due this year, Nexi shares). She's sole financial provider. Cash floor will be high. ESOP upside will appeal — but won't replace cash short-term.
+        </div>
+        <div class="context-item">
+          <strong>What drew her to Qonto</strong>
+          CI licence complexity, IPO optionality, strong business model, and the CFO-as-sparring-partner dynamic. Inbound via Egon Zehnder / Louise d'Amécourt. Not actively looking. This is the only process she's in.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Questions -->
+  <div class="section">
+    <div class="section-title">Suggested questions + expected outcomes</div>
+    <div class="qlist">
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag critical">Critical</span></div>
+        <div class="q-text">"You've operated under BaFin ZAG. We're pursuing a full credit institution licence with ACPR. Walk me through what you see as the main differences — and where your experience does and doesn't transfer."</div>
+        <div class="q-outcomes">
+          <div class="q-outcome good"><span class="q-outcome-label">Strong</span><p>Articulates clearly: ZAG = payment institution, no deposit-taking, no credit, lighter capital requirements. Names the delta: CET1/LCR/NSFR, ALM on deposits, credit risk models, ACPR relationship (more intrusive than BaFin ZAG oversight). Honest about the gap and proposes how she'd fill it — specific hires, external expertise, learning curve timeline.</p></div>
+          <div class="q-outcome bad"><span class="q-outcome-label">Weak</span><p>Conflates ZAG with banking licence. Talks about BaFin experience as fully transferable. Can't name the specific prudential requirements that change under a CI licence. This would be a significant red flag — it means her regulatory depth is shallower than it looks on paper.</p></div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag watch">Growth instinct</span></div>
+        <div class="q-text">"At Ratepay, your job for most of your CFO tenure was to protect the business and optimize cost. At Qonto the mandate is the opposite — we're accelerating. When was the last time you were the one pushing to invest more aggressively, against the numbers?"</div>
+        <div class="q-outcomes">
+          <div class="q-outcome good"><span class="q-outcome-label">Strong</span><p>Has a concrete story where she took a calculated risk on investment — defending a budget increase, pushing for a new product line, backing a growth hire when the P&L didn't support it yet. Shows she can switch modes. Acknowledges the Ratepay context honestly and explains why it's different from a growth mandate.</p></div>
+          <div class="q-outcome bad"><span class="q-outcome-label">Weak</span><p>All examples are about cost discipline, optimization, or "smart investment." Can't point to a moment where she pushed hard for growth against resistance. Turnaround operator who hasn't had the muscle tested in a growth context — the central risk of this profile.</p></div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag watch">CEO → CFO</span></div>
+        <div class="q-text">"You've been running full P&L, commercial, and strategy for two years. What's the honest version of what you're giving up by taking a CFO role — and why does it not bother you?"</div>
+        <div class="q-outcomes">
+          <div class="q-outcome good"><span class="q-outcome-label">Strong</span><p>Names the real tradeoffs without softening them: losing commercial ownership, losing the final call, reporting to a CEO on strategic decisions. Then makes a credible case — not just "the topics are complex" but something specific to Qonto: the ACPR journey, the investor story, the NII architecture. Shows she's chosen depth over breadth deliberately, not by default.</p></div>
+          <div class="q-outcome bad"><span class="q-outcome-label">Weak</span><p>Deflects with generic "complexity of the CFO role" framing. Doesn't acknowledge the real scope reduction. Or conversely, reveals a competitive instinct toward the CEO role that surfaces as friction. Either way, the step-down hasn't been genuinely processed.</p></div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag confirm">Mandate clarity</span></div>
+        <div class="q-text">"If you joined in January — what's the one thing you'd want to be done with by the end of Q1 2027, and what's the one thing that would take you 18 months?"</div>
+        <div class="q-outcomes">
+          <div class="q-outcome good"><span class="q-outcome-label">Strong</span><p>Q1 target is realistic and shows she's read the room: build credibility with the finance team, understand the P&L architecture, get into the ACPR dossier. 18-month target is ambitious and CFO-level: own the IR narrative for the next round / IPO readiness, or redesign the capital structure to optimize NII. Shows she's thought about the actual job, not the title.</p></div>
+          <div class="q-outcome bad"><span class="q-outcome-label">Weak</span><p>Vague onboarding language ("listen and learn," "meet the team," "understand the business"). No specific hypothesis about what's broken or what she'd build. Either hasn't done the homework or hasn't thought about the mandate beyond the surface level.</p></div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag watch">CEO-CFO dynamic</span></div>
+        <div class="q-text">"Tell me about the last time you strongly disagreed with a strategic call from your board or shareholder — and what you did."</div>
+        <div class="q-outcomes">
+          <div class="q-outcome good"><span class="q-outcome-label">Strong</span><p>Has a specific example. Raised the disagreement clearly and early — not passive, not aggressive. Explained her reasoning with data. Was overruled on one or more occasions — and either accepted it having made her case, or the outcome proved her right. Knows the difference between "disagree and commit" and "capitulate." The CFO-CEO relationship requires this calibration constantly.</p></div>
+          <div class="q-outcome bad"><span class="q-outcome-label">Weak</span><p>Only examples of alignment or consensus-building. Or an example where she escalated rather than resolved. As CEO, she had the final call — she may not have been in situations where she had to hold a disagreement with someone above her. This is an untested muscle.</p></div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta"><span class="q-tag critical">Trajectory</span></div>
+        <div class="q-text">"Five years from now — what does a great outcome look like for you professionally?"</div>
+        <div class="q-outcomes">
+          <div class="q-outcome good"><span class="q-outcome-label">Strong</span><p>The CFO role at Qonto IS the destination for the next 5+ years — not a stepping stone. Her answer centers on the depth of what she'd build: IR infrastructure for a listed company, ACPR credit institution licence, the NII strategy. Maybe a board seat in parallel. She's not eyeing the CEO chair. She's energized by the CFO scope itself.</p></div>
+          <div class="q-outcome bad"><span class="q-outcome-label">Weak</span><p>Vague or forward-leaning toward "broader leadership role" or "more operational responsibility." Even if not explicit, a signal that she sees the CFO as a bridge, not a destination. She moved from CFO to CEO once already — if that's the pattern, it matters.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Background -->
+  <div class="section">
+    <div class="section-title">Background at a glance</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-period">2024–now</div>
+        <div>
+          <div class="tl-role">CEO & BaFin-Qualified Managing Director (Markt)</div>
+          <div class="tl-company">Ratepay GmbH — BNPL B2B2C, BaFin ZAG, Berlin (~200 people)</div>
+          <div class="tl-detail">Mandated by Nexi to run turnaround after losing Otto (~50% revenue, ~70% CM1). Designed "GPS: Growth, Partner, Simplify" strategy. Cut costs >20%, improved CM1 from 32% to 40%. Structured €125M ABS facility with UniCredit. Led BaFin AML audit remediation. Managing current strategic sale process. Company not yet profitable (~€18M net loss, ~€35M revenue).</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-period">2019–2024</div>
+        <div>
+          <div class="tl-role">CFO & BaFin-Qualified Managing Director (Marktfolge)</div>
+          <div class="tl-company">Ratepay GmbH — ZAG licence, ~€2bn factored volume at peak</div>
+          <div class="tl-detail">Full CFO/COO scope: Compliance, AML, Risk, Info Security, Legal, Treasury, Structured Finance, FP&A, Accounting, Investor Reporting (~60 direct reports at peak). Built treasury function from scratch including ABS and capital financing structures. Raised ~€400M in NWC financing. Spotted Otto concentration risk pre-joining; could not act fast enough commercially.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-period">2017–2019</div>
+        <div>
+          <div class="tl-role">CFO & Managing Director — Group & International Subsidiaries</div>
+          <div class="tl-company">Avenso GmbH (EQT Mid-Market) — LUMAS + Whitewall, ~€50M revenue, ~300 FTEs</div>
+          <div class="tl-detail">EQT portfolio company. Overhauled finance function, implemented KPI-driven investor reporting, secured new credit facilities (HVB UniCredit). Led exit preparation: managed carve-out sale of Whitewall to a strategic buyer + gallery business sold back to founder. Remained on advisory board 1.5 years post-sale.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-period">2012–2017</div>
+        <div>
+          <div class="tl-role">Investment Director — Consumer Goods, Retail, Healthcare</div>
+          <div class="tl-company">EQT Partners GmbH — Mid-market fund (€1.1bn), Germany / Switzerland / Hong Kong</div>
+          <div class="tl-detail">Buy-side investor. Led buy-and-build M&A for Swiss healthcare portfolio (swiss smile, 5 clinic integrations). Board/observer mandates across Avenso, Sausalitos, BackWerk, Dataflow. Execution of investments EV €50–250M. Moved operational on several investments — direct value creation role alongside management.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-period">2008–2012</div>
+        <div>
+          <div class="tl-role">Associate Director — M&A / German Coverage / Tech Team</div>
+          <div class="tl-company">UBS Investment Bank — Frankfurt then London</div>
+          <div class="tl-detail">Started in M&A (sell-side), moved to German coverage team. Led IPO for RIB Software (Frankfurt Stock Exchange). Transferred to London tech team. Dual-track and IPO mandates across Software, FIG, Consumer Goods. Left for EQT in 2012.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+</div>
+</body>
+</html>
